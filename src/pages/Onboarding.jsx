@@ -28,8 +28,18 @@ const Onboarding = ({ onComplete, initialName }) => {
     setIsLoading(false);
   };
 
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter') {
+      if (step < 5) {
+        nextStep();
+      } else {
+        finish();
+      }
+    }
+  };
+
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-zinc-900 via-zinc-950 to-black">
+    <div className="min-h-svh flex items-center justify-center p-4 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-zinc-900 via-zinc-950 to-black" onKeyDown={handleKeyDown}>
       <div className="max-w-md w-full">
         {/* Progress Bar */}
         <div className="flex gap-2 mb-8">

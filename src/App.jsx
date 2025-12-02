@@ -26,6 +26,7 @@ import Calendar from './pages/Calendar';
 import ExerciseLibrary from './pages/ExerciseLibrary';
 import ActiveWorkout from './pages/ActiveWorkout';
 import Profile from './pages/Profile';
+import EditProfile from './pages/EditProfile';
 
 // Components
 import Layout from './components/Layout';
@@ -162,6 +163,28 @@ function AppRoutes() {
     navigate('/');
   };
 
+  const handleProfileUpdate = async (updatedData) => {
+    const newSchedule = generateSchedule(updatedData);
+    const newMacros = calculateMacros(updatedData.weight, updatedData.goal);
+
+    setUser(updatedData);
+    setSchedule(newSchedule);
+    setMacros(newMacros);
+
+    if (authUser) {
+      try {
+        await updateDoc(doc(db, 'users', authUser.uid), {
+          profile: updatedData,
+          schedule: newSchedule,
+          macros: newMacros
+        });
+      } catch (e) {
+        console.error("Error updating profile", e);
+      }
+    }
+    navigate('/profile');
+  };
+
   const handleStartWorkout = (workout) => {
     setActiveWorkout(workout);
     navigate('/workout');
@@ -195,6 +218,7 @@ function AppRoutes() {
   };
 
   const handleEditPlan = async () => {
+    // This function was used in Dashboard/Calendar quick actions, keeping it but now we have a full edit page too.
     const areas = ['none', 'chest', 'arms', 'legs'];
     const currentIdx = areas.indexOf(user.focusArea);
     const nextArea = areas[(currentIdx + 1) % areas.length];
@@ -233,7 +257,7 @@ function AppRoutes() {
   };
 
   if (isLoading) {
-    return <div className="min-h-screen bg-black flex items-center justify-center text-zinc-500">Loading...</div>;
+    return <div className="min-h-svh bg-black flex items-center justify-center text-zinc-500">Loading...</div>;
   }
 
   return (
@@ -272,7 +296,13 @@ function AppRoutes() {
             user={user} 
             authUser={authUser} 
             onLogout={handleLogout} 
-            onEditProfile={() => navigate('/onboarding')} // Re-use onboarding for edit?
+            onEditProfile={() => navigate('/edit-profile')} 
+          />
+        } />
+        <Route path="/edit-profile" element={
+          <EditProfile 
+            user={user}
+            onUpdate={handleProfileUpdate}
           />
         } />
         <Route path="/workout" element={

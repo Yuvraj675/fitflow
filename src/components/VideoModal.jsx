@@ -1,8 +1,18 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Video, X, ChevronRight, Smartphone, Monitor } from 'lucide-react';
 
 const VideoModal = ({ videoId, onClose }) => {
   const [isPortrait, setIsPortrait] = useState(true);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onClose]);
 
   if (!videoId) return null;
   

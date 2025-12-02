@@ -3,7 +3,7 @@ import { Activity } from 'lucide-react';
 import Button from '../components/Button';
 
 const Login = ({ onLogin }) => (
-  <div className="min-h-screen flex items-center justify-center bg-black bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-zinc-900 via-zinc-950 to-black p-4">
+  <div className="min-h-svh flex items-center justify-center bg-black bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-zinc-900 via-zinc-950 to-black p-4">
      <div className="max-w-md w-full bg-zinc-900/80 backdrop-blur-md border border-zinc-800 rounded-2xl p-8 text-center shadow-xl animate-in fade-in zoom-in duration-500">
         <div className="flex justify-center mb-6">
           <div className="w-20 h-20 bg-gradient-to-tr from-emerald-500 to-teal-600 rounded-2xl flex items-center justify-center shadow-lg shadow-emerald-500/20">

@@ -1,10 +1,20 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, Calendar as CalendarIcon, Video } from 'lucide-react';
 import Button from './Button';
 import VideoModal from './VideoModal';
 
 const RoutineModal = ({ workout, date, onClose }) => {
   const [showVideo, setShowVideo] = useState(null);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onClose]);
 
   if (!workout) return null;
 
