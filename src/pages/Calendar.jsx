@@ -142,11 +142,11 @@ const Calendar = ({ schedule, overrides, onUpdateOverrides, history = [] }) => {
 
       {/* Added overflow-x-auto wrapper for mobile responsiveness */}
       <Card className="!p-0 overflow-hidden bg-zinc-900/50 select-none">
-        <div className="overflow-x-auto">
+        <div className="md:overflow-x-auto">
           <div className="w-full md:min-w-[800px]">
             <div className="grid grid-cols-7 border-b border-zinc-800 bg-zinc-900">
               {days.map(d => (
-                <div key={d} className="p-2 md:p-4 text-center text-[10px] md:text-sm font-semibold text-zinc-500 uppercase tracking-wider">
+                <div key={d} className="p-1.5 md:p-4 text-center text-[9px] md:text-sm font-semibold text-zinc-500 uppercase tracking-wider">
                   {d.slice(0, 3)}
                 </div>
               ))}
@@ -166,23 +166,23 @@ const Calendar = ({ schedule, overrides, onUpdateOverrides, history = [] }) => {
                         onDragOver={handleDragOver}
                         onDrop={(e) => handleDrop(e, day)}
                         onClick={() => day && handleDayClick(day, workout)}
-                        className={`min-h-[70px] md:min-h-[140px] bg-zinc-900 p-1 md:p-3 transition-colors relative group 
+                        className={`min-h-[85px] md:min-h-[140px] bg-zinc-900 p-0.5 md:p-3 transition-colors relative group 
                           ${day ? 'hover:bg-zinc-800/80 cursor-pointer' : ''}
                           ${isEditing && day ? 'border-2 border-dashed border-zinc-700 hover:border-orange-500/50' : ''}
                         `}
                       >
                         {day && (
                           <>
-                            <div className="flex justify-between items-start">
+                            <div className="flex justify-between items-start px-1 pt-0.5 md:px-0 md:pt-0">
                                <span className={`text-[9px] md:text-sm font-medium ${hasWorkout ? 'text-white' : 'text-zinc-600'}`}>{day}</span>
-                               {completed && <CheckCircle2 className="text-emerald-500 w-3 h-3 md:w-4 md:h-4" />}
+                               {completed && <CheckCircle2 className="text-emerald-500 w-2.5 h-2.5 md:w-4 md:h-4" />}
                             </div>
                             
                             {workout && (
                               <div 
                                 draggable={isEditing}
                                 onDragStart={(e) => handleDragStart(e, day, workout)}
-                                className={`mt-0.5 md:mt-2 p-1 md:p-3 rounded md:rounded-xl text-[9px] md:text-xs border shadow-sm transition-transform active:scale-95
+                                className={`mt-0.5 md:mt-2 p-0.5 md:p-3 rounded md:rounded-xl text-[8px] md:text-xs border shadow-sm transition-transform active:scale-95
                                   ${isEditing ? 'cursor-grab active:cursor-grabbing' : ''}
                                   ${hasWorkout 
                                     ? (completed ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-400' : 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400')
@@ -196,7 +196,7 @@ const Calendar = ({ schedule, overrides, onUpdateOverrides, history = [] }) => {
                                   </div>
                                 )}
                                 {isEditing && (
-                                  <div className="absolute top-2 right-2 text-zinc-500 opacity-50">
+                                  <div className="absolute top-2 right-2 text-zinc-500 opacity-50 hidden md:block">
                                     <Move size={12}/>
                                   </div>
                                 )}
